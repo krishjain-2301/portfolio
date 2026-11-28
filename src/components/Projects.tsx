@@ -44,7 +44,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             />
 
             {/* hover overlay to signal it's clickable */}
-            <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
+            <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <span className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-white/10 px-6 py-3 text-sm font-medium text-white backdrop-blur-md">
                 <Github className="h-[18px] w-[18px]" />
                 {project.repo ? "View repository" : "View project"}
