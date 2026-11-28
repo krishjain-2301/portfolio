@@ -1,50 +1,34 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { siteConfig } from "@/lib/data";
-import { SectionHeader } from "./SectionHeader";
+import { Section } from "./Section";
+import { Reveal } from "./Reveal";
+import { skills } from "@/lib/content";
 
 export function Skills() {
   return (
-    <section id="skills" className="relative px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          number="02."
-          title="AI Security & Tools"
-          subtitle="OWASP frameworks, LLM attack surfaces, and industry-grade security tooling."
-        />
-
-        <div className="grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {siteConfig.skills.map((skillGroup, groupIndex) => (
-            <motion.div
-              key={skillGroup.category}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: groupIndex * 0.08 }}
-              className="card-hover matrix-card flex h-full min-h-[220px] flex-col p-6"
-            >
-              <h3 className="mb-4 font-mono text-xs tracking-widest text-accent/70 uppercase">
-                {skillGroup.category}
+    <Section
+      id="expertise"
+      num="04"
+      kicker="Expertise"
+      title="Tools & disciplines"
+    >
+      <div>
+        {skills.map((group, i) => (
+          <Reveal key={group.category} delay={(i % 4) * 0.05}>
+            <div className="group grid gap-4 border-t border-[var(--color-line)] py-7 transition-colors last:border-b md:grid-cols-[260px_1fr] md:gap-8">
+              <h3 className="flex items-start gap-3 font-display text-lg font-medium text-[var(--color-text)]">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white transition-transform duration-300 group-hover:scale-150" />
+                {group.category}
               </h3>
-              <div className="flex flex-1 flex-wrap content-start gap-2">
-                {skillGroup.items.map((skill, i) => (
-                  <motion.span
-                    key={skill}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: groupIndex * 0.08 + i * 0.02 }}
-                    className="rounded-md border border-accent/8 bg-surface-elevated px-3 py-1.5 font-mono text-xs text-foreground/60 transition-colors hover:border-accent/20 hover:text-accent/80"
-                  >
-                    {skill}
-                  </motion.span>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span key={item} className="tag">
+                    {item}
+                  </span>
                 ))}
               </div>
-            </motion.div>
-          ))}
-        </div>
+            </div>
+          </Reveal>
+        ))}
       </div>
-    </section>
+    </Section>
   );
 }

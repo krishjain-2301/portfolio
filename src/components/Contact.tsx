@@ -1,104 +1,77 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Github, Linkedin, Mail, Send } from "lucide-react";
-import { siteConfig } from "@/lib/data";
-import { SectionHeader } from "./SectionHeader";
-import { XIcon } from "./XIcon";
-
-const socialLinks = [
-  {
-    label: "Email",
-    href: `mailto:${siteConfig.email}`,
-    icon: Mail,
-    value: siteConfig.email,
-  },
-  {
-    label: "GitHub",
-    href: siteConfig.github,
-    icon: Github,
-    value: siteConfig.githubUsername,
-  },
-  {
-    label: "LinkedIn",
-    href: siteConfig.linkedin,
-    icon: Linkedin,
-    value: "kriishjaiin",
-  },
-  {
-    label: "X",
-    href: siteConfig.twitter,
-    icon: XIcon,
-    value: "krishvain",
-  },
-];
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
+import { Reveal } from "./Reveal";
+import { profile } from "@/lib/content";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          number="07."
-          title="Get In Touch"
-          subtitle="Open to AI Red Teaming roles, security research, and collaboration."
-        />
+    <section
+      id="contact"
+      className="relative mx-auto w-full max-w-6xl scroll-mt-24 px-5 py-28 sm:px-8 md:py-40"
+    >
+      <Reveal>
+        <p className="kicker mb-5">
+          <span className="text-[var(--color-faint)]">07</span>
+          {"  /  "}Contact
+        </p>
+        <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl">
+          Let&apos;s build something
+          <br />
+          <span className="text-[var(--color-faint)]">secure together.</span>
+        </h2>
+        <p className="mt-8 max-w-xl text-lg leading-relaxed text-[var(--color-muted)]">
+          {profile.availabilityLabel}. The fastest way to reach me is email —
+          I&apos;ll get back to you quickly.
+        </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="glow-border matrix-card relative overflow-hidden p-8 sm:p-12"
+        <a
+          href={`mailto:${profile.email}`}
+          className="group mt-10 inline-flex items-center gap-3 font-display text-2xl font-medium transition-colors hover:text-[var(--color-accent)] sm:text-3xl"
         >
-          <div className="absolute -top-20 -right-20 h-60 w-60 rounded-full bg-accent/5 blur-3xl" />
+          {profile.email}
+          <ArrowUpRight className="h-6 w-6 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+        </a>
 
-          <div className="relative text-center">
-            <h3 className="mb-4 text-2xl font-bold text-foreground/90 sm:text-3xl">
-              Let&apos;s build something{" "}
-              <span className="gradient-text">secure</span>.
-            </h3>
-            <p className="mx-auto mb-10 max-w-lg text-muted">
-              Whether it&apos;s AI red teaming, vulnerability research, or a
-              security project — I&apos;d love to hear from you.
-            </p>
-
-            <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {socialLinks.map((link, index) => (
-                <motion.a
-                  key={link.label}
-                  href={link.href}
-                  target={link.label !== "Email" ? "_blank" : undefined}
-                  rel={
-                    link.label !== "Email" ? "noopener noreferrer" : undefined
-                  }
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="group flex flex-col items-center gap-3 rounded-xl border border-accent/8 bg-surface-elevated p-6 transition-all hover:border-accent/20"
-                >
-                  <link.icon
-                    size={24}
-                    className="text-muted transition-colors group-hover:text-accent"
-                  />
-                  <span className="font-mono text-xs tracking-wider text-muted uppercase">
-                    {link.label}
-                  </span>
-                  <span className="text-sm text-foreground/70">{link.value}</span>
-                </motion.a>
-              ))}
-            </div>
-
-            <a
-              href={`mailto:${siteConfig.email}?subject=Hello%20Krish!`}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent/90 px-8 py-3 font-mono text-sm font-semibold text-black transition-all hover:bg-accent hover:shadow-[0_0_24px_rgba(0,255,65,0.25)]"
-            >
-              <Send size={16} />
-              Send a Message
-            </a>
-          </div>
-        </motion.div>
-      </div>
+        <div className="mt-12 flex flex-wrap gap-3">
+          <SocialButton href={profile.socials.github} label="GitHub">
+            <Github className="h-4 w-4" />
+          </SocialButton>
+          <SocialButton href={profile.socials.linkedin} label="LinkedIn">
+            <Linkedin className="h-4 w-4" />
+          </SocialButton>
+          <SocialButton href={profile.socials.twitter} label="Twitter / X">
+            <span className="font-display text-sm font-semibold leading-none">
+              𝕏
+            </span>
+          </SocialButton>
+          <SocialButton href={`mailto:${profile.email}`} label="Email">
+            <Mail className="h-4 w-4" />
+          </SocialButton>
+        </div>
+      </Reveal>
     </section>
+  );
+}
+
+function SocialButton({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] px-4 py-2.5 text-sm text-[var(--color-muted)] transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-text)]"
+    >
+      {children}
+      {label}
+    </a>
   );
 }

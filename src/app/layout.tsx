@@ -1,46 +1,47 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "github-contrib-graph/styles.css";
+import { profile } from "@/lib/content";
 
-const spaceGrotesk = Space_Grotesk({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-inter",
+  display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const space = Space_Grotesk({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-space",
+  display: "swap",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono-jb",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Krish Jain | AI Red Teaming & Cybersecurity",
-  description:
-    "Portfolio of Krish Jain — Cybersecurity student specializing in AI Red Teaming, LLM security, and offensive security.",
-  keywords: [
-    "Krish Jain",
-    "Cybersecurity",
-    "AI Red Teaming",
-    "LLM Security",
-    "Portfolio",
-  ],
-  authors: [{ name: "Krish Jain" }],
+  title: `${profile.name} — ${profile.role}`,
+  description: profile.intro,
   openGraph: {
-    title: "Krish Jain | AI Red Teaming & Cybersecurity",
-    description:
-      "Cybersecurity student at VIT Chennai pursuing a career in AI Red Teaming.",
+    title: `${profile.name} — ${profile.role}`,
+    description: profile.intro,
     type: "website",
+  },
+  icons: {
+    icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a09'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='18' fill='%23e8b24c' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E",
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <body
-        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${inter.variable} ${space.variable} ${mono.variable} antialiased`}
       >
         {children}
       </body>

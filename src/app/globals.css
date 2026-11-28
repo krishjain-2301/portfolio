@@ -1,19 +1,26 @@
 @import "tailwindcss";
 
+/* ===========================================================================
+   DESIGN SYSTEM — "Obsidian"
+   Pure black · bright white · monochrome · motion-forward
+   Space Grotesk (display) · Inter (body) · JetBrains Mono (labels)
+   =========================================================================== */
+
 @theme {
-  --color-background: #000000;
-  --color-surface: rgba(0, 20, 0, 0.35);
-  --color-surface-elevated: rgba(0, 30, 0, 0.25);
-  --color-border: rgba(0, 255, 65, 0.12);
-  --color-muted: rgba(0, 255, 65, 0.45);
-  --color-label: rgba(200, 240, 200, 0.75);
-  --color-secondary: rgba(170, 210, 170, 0.85);
-  --color-foreground: rgba(240, 255, 240, 0.95);
-  --color-accent: #00ff41;
-  --color-accent-bright: #5dff8a;
-  --color-accent-dim: #00cc33;
-  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-bg: #000000;
+  --color-bg-soft: #0a0a0a;
+  --color-bg-card: #0d0d0d;
+  --color-text: #f7f7f7;
+  --color-muted: #9b9b9b;
+  --color-faint: #565656;
+  --color-line: rgba(255, 255, 255, 0.1);
+  --color-line-soft: rgba(255, 255, 255, 0.05);
+  --color-accent: #ffffff;
+  --color-accent-dim: rgba(255, 255, 255, 0.08);
+
+  --font-display: var(--font-space), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-jb), ui-monospace, "SFMono-Regular", monospace;
 }
 
 * {
@@ -22,170 +29,358 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: #000000;
+  color: var(--color-text);
   font-family: var(--font-sans);
   overflow-x: hidden;
+  min-height: 100vh;
+  cursor: none;
+}
+
+/* keep native cursor on touch / coarse pointers */
+@media (hover: none), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
 }
 
 ::selection {
-  background: rgba(0, 255, 65, 0.2);
-  color: #fff;
+  background: #ffffff;
+  color: #000000;
 }
 
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 8px;
 }
-
 ::-webkit-scrollbar-track {
   background: #000;
 }
-
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 255, 65, 0.2);
-  border-radius: 2px;
+  background: #2a2a2a;
+  border-radius: 10px;
 }
-
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 255, 65, 0.35);
+  background: var(--color-faint);
 }
 
-.scanline::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0, 255, 65, 0.008) 2px,
-    rgba(0, 255, 65, 0.008) 4px
+/* --- fonts / text --------------------------------------------------------- */
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* animated silver gradient text */
+.text-shine {
+  background: linear-gradient(
+    110deg,
+    #5a5a5a 0%,
+    #ffffff 30%,
+    #ffffff 50%,
+    #5a5a5a 80%
   );
-  pointer-events: none;
-  z-index: 1;
-}
-
-.vignette::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 30%,
-    rgba(0, 0, 0, 0.75) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-.glow-text {
-  text-shadow:
-    0 0 24px rgba(0, 255, 65, 0.35),
-    0 0 48px rgba(0, 255, 65, 0.12);
-}
-
-.gradient-text {
-  background: linear-gradient(180deg, #ffffff 0%, var(--color-accent) 100%);
+  background-size: 250% 100%;
   -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
   background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shine 6s linear infinite;
 }
-
-.matrix-card {
-  border: 1px solid rgba(0, 255, 65, 0.1);
-  border-radius: 0.75rem;
-  background: rgba(0, 10, 0, 0.4);
-  backdrop-filter: blur(8px);
-}
-
-.glow-border {
-  box-shadow:
-    0 0 0 1px rgba(0, 255, 65, 0.06),
-    0 0 40px rgba(0, 255, 65, 0.03);
-}
-
-.card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.card-hover:hover {
-  transform: translateY(-3px);
-  border-color: rgba(0, 255, 65, 0.22);
-  box-shadow:
-    0 0 0 1px rgba(0, 255, 65, 0.1),
-    0 12px 32px rgba(0, 0, 0, 0.5),
-    0 0 40px rgba(0, 255, 65, 0.04);
-}
-
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0;
+@keyframes shine {
+  to {
+    background-position: -250% 0;
   }
 }
 
-.cursor-blink {
-  animation: blink 1s step-end infinite;
+/* outline / stroke text */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
+/* --- cards ---------------------------------------------------------------- */
+
+.card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.045),
+    rgba(255, 255, 255, 0.012)
+  );
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color 0.5s ease,
+    background 0.5s ease,
+    box-shadow 0.5s ease;
+  overflow: hidden;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    400px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.5),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow: 0 30px 80px -40px rgba(255, 255, 255, 0.15);
+}
+.card:hover::before {
+  opacity: 1;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
+/* --- links / tags --------------------------------------------------------- */
 
-/* GitHub contribution graph — matrix theme */
-.github-calendar-full {
-  --gh-cell-size: 12px;
+.ulink {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
 }
-
-.github-calendar-full .github-contrib-root,
-.github-calendar-full .ghContributionGraph {
+.ulink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
   width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.ulink:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
-.github-calendar-full .github-contrib-card,
-.github-calendar-full .ghCalendarCard {
-  width: 100%;
-  background: transparent;
-  border: 0;
+.rule {
+  height: 1px;
+  background: var(--color-line);
 }
 
-.github-calendar-full .github-contrib-canvas,
-.github-calendar-full .ghCalendarCanvas {
-  width: 100%;
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+.tag:hover {
+  color: #000;
+  background: #fff;
+  border-color: #fff;
+  transform: translateY(-2px);
 }
 
-.github-calendar-full .github-contrib-label,
-.github-calendar-full .ghCalendarLabel {
-  color: rgba(180, 255, 200, 0.85);
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 11px;
+/* --- background decorations ----------------------------------------------- */
+
+/* drifting monochrome blobs */
+@keyframes drift1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(8vw, 6vh) scale(1.2); }
+}
+@keyframes drift2 {
+  0%, 100% { transform: translate(0, 0) scale(1.1); }
+  50% { transform: translate(-10vw, -8vh) scale(0.9); }
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  will-change: transform;
 }
 
-.github-calendar-full .github-contrib-footer,
-.github-calendar-full .ghCalendarCardFooter {
-  justify-content: flex-end;
+/* fine grid */
+.grid-overlay {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 130% 120% at 50% 40%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 130% 120% at 50% 40%, #000 55%, transparent 100%);
 }
 
-.github-calendar-full .ghCalendarLoading {
-  color: rgba(170, 210, 170, 0.85);
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
-  font-size: 0.875rem;
-  text-align: center;
-  padding: 3rem 0;
+/* dotted texture layer */
+.dot-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 64px 64px;
+  background-position: 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 90% 85% at 50% 45%, #000 0%, transparent 78%);
+}
+
+/* soft pulsing aura glow */
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+.aura {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  animation: auraPulse 14s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* slow diagonal light sweep */
+@keyframes sheen {
+  0% { transform: translateX(-120%) rotate(12deg); }
+  100% { transform: translateX(120%) rotate(12deg); }
+}
+.sheen {
+  position: absolute;
+  top: -40%;
+  left: 0;
+  height: 180%;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.045),
+    transparent
+  );
+  animation: sheen 18s ease-in-out infinite;
+}
+
+/* framing vignette */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 80% 80% at 50% 42%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.72) 100%
+  );
+}
+
+/* film grain */
+.grain {
+  position: fixed;
+  inset: -200%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 0.6s steps(2) infinite;
+}
+@keyframes grainShift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-3%, 2%); }
+  100% { transform: translate(2%, -3%); }
+}
+
+/* github contribution graph — clip the off-canvas hover tooltips so they
+   don't create a horizontal scrollbar; the grid itself fits the card */
+.github-graph-wrap {
+  overflow: hidden;
+}
+
+/* --- marquee -------------------------------------------------------------- */
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+
+/* floating scroll hint */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+.bob {
+  animation: bob 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { cursor: auto; }
+  .marquee-track,
+  .text-shine,
+  .blob,
+  .grain,
+  .bob,
+  .aura,
+  .sheen {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
 }
