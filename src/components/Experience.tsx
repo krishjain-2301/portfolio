@@ -4,7 +4,7 @@ import { experience } from "@/lib/content";
 
 export function Experience() {
   return (
-    <Section id="experience" num="05" kicker="Experience" title="Where I've worked">
+    <Section id="experience" num="02" kicker="Experience" title="Where I've worked">
       <div className="space-y-0">
         {experience.map((item, i) => (
           <Reveal key={`${item.org}-${i}`} delay={i * 0.08}>

@@ -33,7 +33,7 @@ export function GitHubActivity() {
   return (
     <Section
       id="activity"
-      num="03"
+      num="04"
       kicker="GitHub"
       title="What I've been building"
     >

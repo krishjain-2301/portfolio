@@ -6,7 +6,7 @@ export function Skills() {
   return (
     <Section
       id="expertise"
-      num="04"
+      num="05"
       kicker="Expertise"
       title="Tools & disciplines"
     >

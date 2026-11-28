@@ -238,10 +238,10 @@ export const certifications: Certification[] = [
 // Section index shown in the nav. Order = page order.
 export const sections = [
   { id: "about", num: "01", label: "About" },
-  { id: "work", num: "02", label: "Work" },
-  { id: "activity", num: "03", label: "GitHub" },
-  { id: "expertise", num: "04", label: "Expertise" },
-  { id: "experience", num: "05", label: "Experience" },
+  { id: "experience", num: "02", label: "Experience" },
+  { id: "work", num: "03", label: "Work" },
+  { id: "activity", num: "04", label: "GitHub" },
+  { id: "expertise", num: "05", label: "Expertise" },
   { id: "recognition", num: "06", label: "Recognition" },
   { id: "contact", num: "07", label: "Contact" },
 ] as const;

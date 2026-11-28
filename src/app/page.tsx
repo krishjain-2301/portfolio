@@ -26,10 +26,10 @@ export default function Home() {
         <Hero />
         <Marquee />
         <About />
+        <Experience />
         <Projects />
         <GitHubActivity />
         <Skills />
-        <Experience />
         <Marquee />
         <Recognition />
         <Contact />
