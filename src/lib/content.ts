@@ -29,7 +29,7 @@ export const profile = {
 
 // Small stat tiles shown near the top. Keep to 3–4. (EDIT the numbers.)
 export const stats: { value: string; label: string }[] = [
-  { value: "Top 8%", label: "Global rank · TryHackMe" },
+  { value: "Top 7%", label: "Global rank · TryHackMe" },
   { value: "3×", label: "CTF podium finishes" },
   { value: "3", label: "Security tools shipped" },
   { value: "2", label: "Internships · Deloitte & IIT-M" },
@@ -40,7 +40,7 @@ export const about = {
   paragraphs: [
     "I study Computer Science with a cybersecurity specialization at VIT Chennai. Most of my time goes into AI red teaming — probing LLM applications for prompt injection, jailbreaks, data leakage, and agent misuse, then turning those findings into reusable, automated test suites.",
     "I care about building, not just breaking. The tools I ship are meant to make AI systems measurably safer: reproducible attack pipelines, automated scoring, and CI gates that catch regressions before they reach production.",
-    "Outside of AI, I compete in CTFs, hunt bugs through bug bounty — with reported vulnerabilities later fixed by the companies — and sharpen my hands-on skills on TryHackMe, where I currently sit in the global top 8%.",
+    "Outside of AI, I compete in CTFs, hunt bugs through bug bounty — with reported vulnerabilities later fixed by the companies — and sharpen my hands-on skills on TryHackMe, where I currently sit in the global top 7%.",
   ],
 };
 
